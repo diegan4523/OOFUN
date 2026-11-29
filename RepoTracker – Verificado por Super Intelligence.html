@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RepoTracker – Verificado por Super Intelligence</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f4f6;--card:#fff;--tx:#111827;--mu:#5b6573;--bd:#d6dae1;--pr:#1f3a68;--prt:#fff;--g:#18794e;--y:#a16207;--o:#c2410c;--r:#b42318;--c:#6b0f0f;--pv:#5b3fb5;--nav:#111c33}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0e0f11;--tx:#ececec;--mu:#9a9fa8;--bd:#262a30;--pr:#8aa8e0;--prt:#000;--g:#4cc38a;--y:#e5b84a;--o:#f09a55;--r:#f2766b;--c:#ff4d3d;--pv:#b39dff;--nav:#0e0f11}}
+:root[data-theme="dark"]{--bg:#000;--card:#0e0f11;--tx:#ececec;--mu:#9a9fa8;--bd:#262a30;--pr:#8aa8e0;--prt:#000;--g:#4cc38a;--y:#e5b84a;--o:#f09a55;--r:#f2766b;--c:#ff4d3d;--pv:#b39dff;--nav:#0e0f11}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.nav{background:var(--nav);color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 20px;border-bottom:3px solid var(--pr)}
+.nav b{letter-spacing:.08em;text-transform:uppercase;font-size:14px}.nav span{font-size:12px;opacity:.75;flex:1}
+.nav select{width:auto;margin:0;padding:5px 8px;font-size:12px;background:transparent;color:#fff;border-color:#ffffff55}.nav option{color:#111}
+main{max-width:920px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:22px;font-weight:600;margin:0 0 4px}h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 0 10px}
+.mu{color:var(--mu);font-size:12.5px}.card{background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:16px;margin:12px 0}
+button,input,select{font:inherit;border-radius:3px;border:1px solid var(--bd);padding:8px 11px;background:var(--card);color:var(--tx)}
+button{cursor:pointer;font-weight:500}button:hover{border-color:var(--pr)}button.p{background:var(--pr);color:var(--prt);border-color:var(--pr)}button.w{width:100%;margin:6px 0}
+input,select{width:100%;margin:3px 0}input[type=checkbox]{width:auto}input:focus,select:focus{outline:2px solid var(--pr);outline-offset:-1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs{display:flex;gap:0;flex-wrap:wrap;margin:14px 0;border-bottom:1px solid var(--bd)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mu);padding:9px 16px}
+.tabs button.on{color:var(--tx);border-bottom-color:var(--pr);font-weight:700}
+.m{border-left:5px solid var(--bd)}.bar{height:8px;background:var(--bd);border-radius:2px;position:relative;overflow:hidden;margin:10px 0 5px}
+.bar i{display:block;height:100%}.bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--tx)}
+.tag{display:inline-block;padding:2px 10px;border-radius:2px;color:var(--prt);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.alert{background:var(--c);color:var(--prt);border-radius:4px;padding:12px 16px;margin:12px 0}.alert b{display:block;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.hid{filter:blur(4px);user-select:none}.ai{background:var(--bg);border-left:3px solid var(--pr);padding:8px 10px;margin-top:8px;font-size:12.5px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 12px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px}
+.cd{min-height:60px;border:1px solid var(--bd);border-radius:2px;padding:2px;overflow:hidden;font-size:10px}.cd.td{border-color:var(--pr);border-width:2px}
+.ev{display:block;color:var(--prt);font-style:normal;border-radius:2px;padding:0 3px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.err{color:var(--r);font-size:13px;min-height:18px}.sc{overflow-x:auto}
+</style></head><body><header class="nav"><b>RepoTracker</b><span>Verificado por Super Intelligence</span><select id="thm" onchange="setTh(this.value)" aria-label="Tema"><option value="auto">Tema: Normal</option><option value="light">Tema: Blanco</option><option value="dark">Tema: Negro</option></select></header><main id="app"></main>
+<script>
+const $=i=>document.getElementById(i),g=i=>$(i)?$(i).value.trim():'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D=864e5,T0=()=>new Date(new Date().toDateString()).getTime(),iso=o=>new Date(T0()+o*D).toISOString().slice(0,10);
+const H=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rt|'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const hp=(c,e,p)=>H(c+'|'+e.toLowerCase()+'|'+p);
+const sh=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const rnd=n=>[...Array(n)].map(()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+let DB={projects:{}},S=null,tab='av',cm=new Date(),mode='cuenta';
+try{DB=JSON.parse(localStorage.getItem('rt2')||'null')||DB}catch(e){}
+const save=()=>{if(S&&S.demo)return;try{localStorage.setItem('rt2',JSON.stringify(DB))}catch(e){}};
+const P=()=>DB.projects[S.code],go=h=>$('app').innerHTML=h,err=m=>{if($('err'))$('err').textContent=m};
+const isA=()=>S.role==='admin',isV=()=>S.role==='visitor',me=()=>P().members.find(m=>m.email===S.email);
+
+/* ---------- Verificación (simulada) ---------- */
+function verify(m){const s=sh(m.gh),c=s%22,cl=(s>>3)%13,tot=12;
+m.act={commits:c,last:(s>>5)%15,closed:cl,tot,est:Math.min(100,Math.round(cl/tot*75+Math.min(c,20)*1.2)),at:iso(0)}}
+function calc(m){if(!m.tk||!m.start||!m.end)return{none:1,late:0,exp:0,done:0,left:0};
+const a=new Date(m.start).getTime(),b=new Date(m.end).getTime(),exp=Math.round(Math.max(0,Math.min(100,(T0()-a)/Math.max(D,b-a)*100)));
+const done=m.act?m.act.est:0;return{exp,done,late:exp-done,left:Math.max(0,Math.ceil((b-T0())/D))}}
+function st(l){return l<=5?['Al día','var(--g)']:l<=15?['Ligero atraso','var(--y)']:l<=30?['Atrasado','var(--o)']:l<=50?['Muy atrasado','var(--r)']:['Crítico','var(--c)']}
+function note(m,c){if(c.none)return'Sin cronograma asignado por el jefe: se considera al día.';if(!m.gh||!m.act)return'Sin repositorio: aún no se puede verificar el avance.';
+const a=m.act;return`${a.commits} commits en 7 días, último hace ${a.last} d, ${a.closed}/${a.tot} tareas cerradas. Estimado ${a.est}% vs ${c.exp}% esperado. `+(c.late>5?`Falta ritmo: restan ${100-a.est}% y quedan ${c.left} días.`:'Va bien.')}
+
+/* ---------- Entrada ---------- */
+function home(){S=null;go(`<h1>Acceso al sistema</h1><p class="mu">Seguimiento del cronograma por repositorio, verificado por Super Intelligence.</p>
+<div class="card"><h2>Modo libre (para probar)</h2><p class="mu">Sin cuenta. Puedes cambiar entre jefe, integrante y visitante.</p><button class="p w" onclick="demo()">Probar ahora</button></div>
+<div class="card"><h2>Entrar a un proyecto</h2><select id="md" onchange="mode=this.value;fields()"><option value="cuenta">Mi cuenta (jefe o integrante)</option><option value="primera">Primera vez (activar con llave de entrada)</option><option value="visit">Visitante (llave de entrada)</option><option value="olv">Olvidé mi contraseña (jefe)</option></select>
+<div id="fl"></div><div class="err" id="err"></div><button class="p w" onclick="enter()">Entrar</button></div>
+<div class="card"><h2>Crear proyecto (cuenta principal)</h2>
+<input id="cn" placeholder="Nombre del proyecto"><input id="cu" placeholder="Tu nombre"><input id="ce" type="email" placeholder="Correo de la cuenta">
+<input id="ct" type="tel" placeholder="Teléfono (para recuperar contraseña)"><input id="cp" type="password" placeholder="Contraseña de tu cuenta (mín. 6)">
+<div class="err" id="err2"></div><button class="w" onclick="create()">Crear y obtener código y llave</button></div>`);$('md').value=mode;fields()}
+function fields(){const f=(i,p,t='text')=>`<input id="${i}" type="${t}" placeholder="${p}">`;
+$('fl').innerHTML=f('fc','Código del proyecto')+({cuenta:f('fe','Correo','email')+f('fp','Contraseña','password'),
+primera:f('fe','Tu correo (registrado por el jefe)','email')+f('fk','Llave de entrada del proyecto')+f('fp','Elige tu contraseña (mín. 6)','password'),
+visit:f('fn','Tu nombre')+f('fk','Llave de entrada del proyecto'),olv:f('ft','Teléfono registrado','tel')})[mode]}
+async function create(){const n=g('cn'),u=g('cu'),e=g('ce'),t=g('ct'),p=$('cp').value;
+if(!n||!u||!/^\S+@\S+\.\S+$/.test(e)||t.replace(/\D/g,'').length<8||p.length<6)return $('err2').textContent='Completa todo: correo válido, teléfono y contraseña de 6+ caracteres.';
+let c;do{c=rnd(6)}while(DB.projects[c]);
+DB.projects[c]={name:n,key:rnd(8),owner:{email:e,name:u,phone:t.replace(/\D/g,''),h:await hp(c,e,p)},members:[],events:[]};
+S={code:c,role:'admin',email:e,name:u};save();tab='eq';dash()}
+async function enter(){const c=g('fc').toUpperCase(),p=DB.projects[c];if(!p)return err('Código de proyecto no encontrado.');
+if(mode==='visit'){if(g('fk')!==p.key||!g('fn'))return err('Nombre o llave incorrectos.');S={code:c,role:'visitor',email:'v:'+g('fn'),name:g('fn')}}
+else if(mode==='cuenta'){const h=await hp(c,g('fe'),$('fp').value);
+if(h===p.owner.h&&g('fe').toLowerCase()===p.owner.email.toLowerCase())S={code:c,role:'admin',email:p.owner.email,name:p.owner.name};
+else{const m=p.members.find(m=>m.h&&m.h===h&&m.email.toLowerCase()===g('fe').toLowerCase());if(!m)return err('Correo o contraseña incorrectos para este proyecto.');S={code:c,role:'member',email:m.email,name:m.name}}}
+else if(mode==='primera'){const m=p.members.find(m=>m.email.toLowerCase()===g('fe').toLowerCase());
+if(!m)return err('Ese correo no fue registrado por el jefe.');if(m.h)return err('Ya activaste tu cuenta: entra con “Mi cuenta”.');
+if(g('fk')!==p.key)return err('Llave de entrada incorrecta.');if($('fp').value.length<6)return err('Contraseña de 6+ caracteres.');
+m.h=await hp(c,m.email,$('fp').value);save();S={code:c,role:'member',email:m.email,name:m.name}}
+else{if(g('ft').replace(/\D/g,'')!==p.owner.phone)return err('Teléfono no coincide.');const k=String(100000+Math.floor(Math.random()*900000));
+alert('Simulación de SMS: tu código es '+k+'\n(En la versión real se enviaría al teléfono.)');if(prompt('Escribe el código recibido:')!==k)return err('Código incorrecto.');
+const n=prompt('Nueva contraseña (mín. 6):');if(!n||n.length<6)return err('Contraseña muy corta.');p.owner.h=await hp(c,p.owner.email,n);save();return err('Contraseña actualizada. Ya puedes entrar.')}
+tab='av';dash()}
+function demo(){const d=(name,email,gh,tk,s,e,est,c,l)=>({name,email,h:'x',gh,tk,start:iso(s),end:iso(e),act:{commits:c,last:l,closed:Math.round(est/100*12),tot:12,est,at:iso(0)}});
+DB.projects.DEMO01={name:'Proyecto demo',key:'LLAVE123',owner:{email:'jefe@demo.com',name:'Jefa Demo',phone:'0000000000',h:'x'},members:[
+d('Ana López','ana@demo.com','ana-dev/api','API de pagos',-30,10,80,14,0),d('Luis Ramírez','luis@demo.com','luisr/web','Frontend',-30,5,55,6,1),
+d('Carla Soto','carla@demo.com','carlas/db','Base de datos',-30,-5,40,2,6),d('Pedro Núñez','pedro@demo.com','pnunez/movil','App móvil',-30,-12,10,0,19),
+{name:'Sofía Cruz',email:'sofia@demo.com',h:'x',gh:'',tk:'',start:'',end:''}],
+events:[{id:1,t:'Reunión general',d:iso(2),vis:'all',by:'jefe@demo.com'},{id:2,t:'Revisión privada Ana y Luis',d:iso(4),vis:['ana@demo.com','luis@demo.com'],by:'jefe@demo.com'}]};
+S={code:'DEMO01',role:'admin',email:'jefe@demo.com',name:'Jefa Demo',demo:true};tab='av';dash()}
+function asRole(v){const p=P();S.role=v==='visitor'?'visitor':v==='admin'?'admin':'member';
+S.email=v==='admin'?p.owner.email:v==='visitor'?'v:Invitado':p.members[+v.slice(1)].email;if(isV()&&tab==='eq')tab='av';dash()}
+
+/* ---------- Panel ---------- */
+function dash(){const p=P(),a=isA();
+let h=`<div class="row"><div><h1>${esc(p.name)}</h1><div class="mu">${esc(S.name)} · ${a?'Jefe (cuenta principal)':isV()?'Visitante: sin acceso a repositorios':'Integrante'}${S.demo?' · DEMO':''}</div>
+${a?`<div class="mu">Código: <b>${S.code}</b> · Llave de entrada: <b>${esc(p.key)}</b></div>`:''}</div><button onclick="delete DB.projects.DEMO01;home()">Salir</button></div>`;
+if(S.demo)h+=`<div class="card">Ver como: <select id="rl" onchange="asRole(this.value)"><option value="admin">Jefe</option>${p.members.map((m,i)=>`<option value="m${i}" ${S.email===m.email?'selected':''}>Integrante: ${esc(m.name)}</option>`).join('')}<option value="visitor">Visitante</option></select></div>`;
+h+=`<div class="tabs">${[['av','Avance'],['cal','Calendario'],...(a?[['eq','Equipo']]:[]),...(isV()?[]:[['ct','Mi cuenta']])].map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';dash()">${n}</button>`).join('')}</div>`;
+go(h+({av,cal:calTab,eq,ct})[tab]())}
+function av(){const p=P(),L=p.members.map(m=>({m,c:calc(m)})).sort((x,y)=>y.c.late-x.c.late),cr=L.filter(x=>x.c.late>50),a=isA();
+let h=cr.length?`<div class="alert"><b>Estado crítico (${cr.length})</b>${cr.map(x=>esc(x.m.name)+': '+x.c.late+' pts de atraso').join(' · ')}</div>`:'';
+h+=`<div class="card mu"><i class="dot" style="background:var(--g);margin-left:0"></i>Al día<i class="dot" style="background:var(--y)"></i>Ligero<i class="dot" style="background:var(--o)"></i>Atrasado<i class="dot" style="background:var(--r)"></i>Muy atrasado<i class="dot" style="background:var(--c)"></i>Crítico · Orden: más atrasado primero · Línea negra = esperado hoy</div>`;
+if(a)h+=`<button onclick="vAll()">Verificar a todos con Super Intelligence</button>`;
+if(!L.length)h+=`<div class="card mu">Aún no hay integrantes.</div>`;
+L.forEach(({m,c})=>{const[t,col]=st(c.late),i=p.members.indexOf(m),own=m.email===S.email,rp=!isV();
+h+=`<div class="card m" style="border-left-color:${col}"><div class="row"><b>${esc(m.name)}</b><span class="tag" style="background:${col}">${t}</span></div>
+<div class="mu">${esc(m.tk||'Sin tarea asignada')}${m.end?' · entrega '+m.end:''}</div>
+<div class="mu ${rp?'':'hid'}">${rp?(m.gh?'github.com/'+esc(m.gh):'sin repositorio'):'repositorio-privado/oculto'}</div>
+<div class="bar"><i style="width:${c.done}%;background:${col}"></i><b style="left:${c.exp}%"></b></div>
+<div class="mu">Real ${c.done}% · Esperado ${c.exp}% · ${c.late>0?'Atraso '+c.late:'Adelanto '+(-c.late)} pts</div>
+<div class="ai"><b>Super Intelligence:</b> ${rp?esc(note(m,c)):(c.none?'Sin cronograma: al día.':c.late>5?'Va con atraso.':'Va bien.')}</div>
+${own&&!isV()?`<div class="row" style="margin-top:6px"><input id="gh${i}" style="flex:1" placeholder="usuario/repositorio de GitHub" value="${esc(m.gh)}"><button class="p" onclick="saveGh(${i})">Guardar y verificar</button></div>`:''}</div>`});
+return h+`<div class="card mu"><b>Prototipo:</b> la verificación es una simulación basada en el nombre del repo. En la versión real, un servidor consultaría la API de GitHub (commits, issues, milestones) y Super Intelligence analizaría el resultado.</div>`}
+function saveGh(i){const m=P().members[i],v=g('gh'+i);if(!/^[\w.-]+\/[\w.-]+$/.test(v))return alert('Usa el formato usuario/repositorio');m.gh=v;verify(m);save();dash()}
+function vAll(){P().members.forEach(m=>m.gh&&verify(m));save();dash()}
+
+/* ---------- Calendario ---------- */
+const canSee=e=>e.vis==='all'||e.by===S.email||(!isV()&&e.vis.includes(S.email));
+function evs(){const p=P();return[...p.members.filter(m=>m.end&&m.tk).map(m=>({t:'Entrega: '+m.name,d:m.end,c:'var(--r)'})),
+...p.events.filter(canSee).map(e=>({t:e.t,d:e.d,c:e.vis==='all'?'var(--pr)':'var(--pv)',id:e.id,by:e.by}))]}
+const cmv=n=>{cm=new Date(cm.getFullYear(),cm.getMonth()+n,1);dash()},pad=n=>String(n).padStart(2,'0');
+function calTab(){const p=P(),y=cm.getFullYear(),mo=cm.getMonth(),f=new Date(y,mo,1),n=new Date(y,mo+1,0).getDate(),E=evs();
+let h=`<div class="card"><div class="row"><button onclick="cmv(-1)">◀</button><b>${f.toLocaleDateString('es',{month:'long',year:'numeric'})}</b><button onclick="cmv(1)">▶</button></div><div class="cg">`+['D','L','M','M','J','V','S'].map(x=>`<div class="mu" style="text-align:center">${x}</div>`).join('');
+for(let i=0;i<f.getDay();i++)h+='<div></div>';
+for(let d=1;d<=n;d++){const ds=`${y}-${pad(mo+1)}-${pad(d)}`;h+=`<div class="cd ${ds===iso(0)?'td':''}"><span class="mu">${d}</span>${E.filter(e=>e.d===ds).map(e=>`<i class="ev" style="background:${e.c}" title="${esc(e.t)}">${esc(e.t)}</i>`).join('')}</div>`}
+h+=`</div><div class="mu" style="margin-top:6px"><i class="dot" style="background:var(--r);margin-left:0"></i>Entregas<i class="dot" style="background:var(--pr)"></i>Eventos de todos<i class="dot" style="background:var(--pv)"></i>Eventos privados</div></div>`;
+h+=`<div class="card sc"><h2>Tabla de entregas</h2><table><tr><th>Integrante</th><th>Tarea</th><th>Entrega</th><th>Faltan</th></tr>${p.members.filter(m=>m.end).sort((a,b)=>a.end>b.end?1:-1).map(m=>{const d=Math.ceil((new Date(m.end)-T0())/D);return`<tr><td>${esc(m.name)}</td><td>${esc(m.tk)}</td><td>${m.end}</td><td style="color:${d<0?'var(--r)':'inherit'}">${d<0?'vencida hace '+(-d)+' d':d+' d'}</td></tr>`}).join('')||'<tr><td colspan=4 class="mu">Sin entregas</td></tr>'}</table></div>`;
+if(!isV()){h+=`<div class="card"><h2>Agregar evento</h2><input id="et" placeholder="Título"><input id="ed" type="date" value="${iso(0)}">
+<select id="ev" onchange="$('who').style.display=this.value==='all'?'none':'block'"><option value="all">Lo ven todos</option><option value="sel">Solo los que elija</option></select>
+<div id="who" style="display:none">${[{email:p.owner.email,name:p.owner.name+' (jefe)'},...p.members].filter(x=>x.email!==S.email).map(x=>`<label class="mu"><input type="checkbox" class="wh" value="${esc(x.email)}"> ${esc(x.name)}</label><br>`).join('')}</div>
+<button class="p w" onclick="addEv()">Agregar</button></div>`;
+const mine=p.events.filter(e=>e.by===S.email);if(mine.length)h+=`<div class="card"><h2>Mis eventos</h2>${mine.map(e=>`<div class="row"><span>${esc(e.t)} · ${e.d} · ${e.vis==='all'?'todos':e.vis.length+' personas'}</span><button onclick="delEv(${e.id})">Quitar</button></div>`).join('')}</div>`}
+return h}
+function addEv(){if(!g('et')||!g('ed'))return;const sel=[...document.querySelectorAll('.wh:checked')].map(x=>x.value);
+P().events.push({id:Date.now(),t:g('et'),d:g('ed'),vis:g('ev')==='all'?'all':sel,by:S.email});save();dash()}
+function delEv(id){const p=P();p.events=p.events.filter(e=>e.id!==id);save();dash()}
+
+/* ---------- Equipo (jefe) ---------- */
+function eq(){const p=P();let h=`<div class="card"><h2>Agregar integrante</h2><p class="mu">Se registra con su correo. En su primer ingreso usará la llave de entrada <b>${esc(p.key)}</b> y elegirá su propia contraseña.</p>
+<input id="an" placeholder="Nombre"><input id="ae" type="email" placeholder="Correo"><input id="at" placeholder="Tarea del cronograma (opcional)">
+<div class="g2"><input id="as" type="date" value="${iso(0)}"><input id="ad" type="date" value="${iso(14)}"></div><button class="p w" onclick="addM()">Agregar</button></div>`;
+h+=p.members.map((m,i)=>`<div class="card"><div class="row"><b>${esc(m.name)}</b><span class="mu">${esc(m.email)} · ${m.h?'activo':'pendiente de activar'}</span></div>
+<input id="t${i}" placeholder="Tarea" value="${esc(m.tk)}"><div class="g2"><input id="s${i}" type="date" value="${m.start}"><input id="e${i}" type="date" value="${m.end}"></div>
+<div class="row"><button class="p" onclick="setSch(${i})">Guardar cronograma</button><button onclick="resetM(${i})">Restablecer acceso</button><button onclick="rmM(${i})">Quitar</button></div></div>`).join('');
+return h+`<div class="card mu">Por seguridad, las contraseñas se guardan cifradas: ni el jefe puede leerlas. Si alguien la olvida, usa “Restablecer acceso” y esa persona elige una nueva con la llave de entrada.</div>`}
+function addM(){const p=P(),e=g('ae').toLowerCase();if(!g('an')||!/^\S+@\S+\.\S+$/.test(e))return alert('Nombre y correo válidos');
+if(p.members.some(m=>m.email.toLowerCase()===e)||e===p.owner.email.toLowerCase())return alert('Ese correo ya está registrado');
+if(g('ad')<g('as'))return alert('La entrega no puede ser antes del inicio');
+p.members.push({name:g('an'),email:e,h:null,gh:'',tk:g('at'),start:g('as'),end:g('ad')});save();dash()}
+function setSch(i){const m=P().members[i];if(g('e'+i)&&g('e'+i)<g('s'+i))return alert('Fechas inválidas');m.tk=g('t'+i);m.start=g('s'+i);m.end=g('e'+i);save();dash()}
+function resetM(i){if(confirm('¿Restablecer acceso? Deberá activarse de nuevo con la llave.')){P().members[i].h=null;save();dash()}}
+function rmM(i){if(confirm('¿Quitar del proyecto?')){P().members.splice(i,1);save();dash()}}
+
+/* ---------- Mi cuenta ---------- */
+function ct(){const a=isA();let h=`<div class="card"><h2>Cambiar mi contraseña</h2><input id="po" type="password" placeholder="Contraseña actual"><input id="pn" type="password" placeholder="Nueva (mín. 6)"><div class="err" id="err"></div><button class="p w" onclick="chPw()">Cambiar</button>
+<p class="mu">Esto solo cambia la contraseña de tu cuenta, no la llave de entrada del proyecto.</p></div>`;
+if(a)h+=`<div class="card"><h2>Llave de entrada del proyecto</h2><p class="mu">Actual: <b>${esc(P().key)}</b>. Solo la usan visitantes y quienes activan su cuenta por primera vez.</p><input id="nk" placeholder="Nueva llave (mín. 4)"><button class="w" onclick="chKey()">Cambiar llave</button>
+<h2 style="margin-top:12px">Teléfono de recuperación</h2><input id="ph" type="tel" placeholder="Nuevo teléfono"><button class="w" onclick="chPh()">Actualizar teléfono</button></div>`;
+return h}
+async function chPw(){const p=P(),o=await hp(S.code,S.email,$('po').value);
+const t=isA()?p.owner:me();if(!t||t.h!==o)return err('Contraseña actual incorrecta.');if($('pn').value.length<6)return err('Mínimo 6 caracteres.');
+t.h=await hp(S.code,S.email,$('pn').value);save();err('Contraseña actualizada.');$('po').value=$('pn').value=''}
+function chKey(){if(g('nk').length<4)return alert('Mínimo 4 caracteres');P().key=g('nk');save();dash()}
+function chPh(){const t=g('ph').replace(/\D/g,'');if(t.length<8)return alert('Teléfono inválido');P().owner.phone=t;save();alert('Teléfono actualizado')}
+function setTh(v){const r=document.documentElement;v==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',v);try{localStorage.setItem('rt-th',v)}catch(e){}}
+try{const v=localStorage.getItem('rt-th')||'auto';$('thm').value=v;setTh(v)}catch(e){}
+home();
+</script></body></html>
